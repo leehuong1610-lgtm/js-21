@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nút</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fff9f8; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .my-button {
+            position: relative;
+            width: 90%;
+            max-width: 240px;
+            height: 75px;
+            background-color: #e97451;
+            color: #ffffff; 
+            border: none;
+            border-radius: 16px;
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 10px 20px -5px rgba(233, 116, 81, 0.5);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .my-button:hover {
+            background-color: #d15b41; 
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px -5px rgba(233, 116, 81, 0.6);
+        }
+
+        .my-button:active {
+            transform: translateY(-1px);
+        }
+
+        .vong-tron {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.4);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            border-radius: 50%;
+            animation: hieu-ung-lan-toa 0.6s ease-out;
+        }
+
+        @keyframes hieu-ung-lan-toa {
+            from {
+                width: 0px;
+                height: 0px;
+                opacity: 1;
+            }
+            to {
+                width: 600px;
+                height: 600px;
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="my-button">Nút</button>
+
+    <script>
+        const nutBam = document.querySelector('.my-button');
+
+        nutBam.addEventListener('click', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const gonnSong = document.createElement('span');
+            gonnSong.classList.add('vong-tron');
+            gonnSong.style.left = `${x}px`;
+            gonnSong.style.top = `${y}px`;
+
+            this.appendChild(gonnSong);
+
+            setTimeout(() => {
+                gonnSong.remove();
+            }, 600);
+        });
+    </script>
+</body>
+</html>
